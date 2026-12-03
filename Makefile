@@ -1,4 +1,4 @@
-CC := /usr/bin/gcc
+CC := gcc
 CFLAGS := -Wall -Wextra -O3 -I/usr/local/include -march=native
 LDFLAGS := -lflint
 
