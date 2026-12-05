@@ -5,7 +5,7 @@ ENV HOME=/workspace
 WORKDIR /opt
 
 RUN apt update && \
-    apt install wget git build-essential texinfo -y && \
+    apt install wget git build-essential texinfo gnuplot -y && \
     rm -rf /var/lib/apt/lists/*
 
 RUN wget https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz && \
@@ -44,5 +44,3 @@ RUN ldconfig
 WORKDIR /workspace
 
 COPY . .
-
-CMD [ "make" ]
