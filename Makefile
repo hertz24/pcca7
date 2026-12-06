@@ -30,7 +30,7 @@ build:
 
 run:
 	mkdir -p graphs
-	docker run --rm -v $(PWD)/graphs:/workspace/graphs pcca7 make run-local ARGS="$(ARGS)"
+	docker run --rm -v $(PWD)/graphs:/home/appuser/graphs pcca7 make run-local ARGS="$(ARGS)"
 
 check:
 	docker run --rm pcca7 make check-local

@@ -1,6 +1,6 @@
 FROM gcc:latest
 
-ENV HOME=/workspace
+RUN useradd -m -u 1000 appuser
 
 WORKDIR /opt
 
@@ -41,6 +41,8 @@ RUN ./bootstrap.sh && \
 
 RUN ldconfig
 
-WORKDIR /workspace
+WORKDIR /home/appuser
 
-COPY . .
+USER appuser
+
+COPY --chown=appuser:appuser . .
