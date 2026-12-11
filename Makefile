@@ -23,7 +23,7 @@ COREOBJS := $(filter-out $(OBJDIR)/main.o,$(OBJS))
 TESTSRCS := tests/test_prime.c tests/test_param.c tests/test_shoup.c tests/test_equality.c tests/test_options.c
 TESTOBJS := $(patsubst tests/%.c,tests/obj/%,$(TESTSRCS))
 
-.PHONY: build doc check run clean check-local
+.PHONY: build doc check run clean
 
 build:
 	docker build -t pcca7 .
@@ -38,6 +38,10 @@ check:
 run:
 	mkdir -p graphs
 	docker run --rm -v $(PWD)/graphs:/home/appuser/graphs pcca7 make run-local ARGS="$(ARGS)"
+
+clean:
+	rm -rf docs
+	rm -rf graphs
 
 doc-local:
 	doxygen Doxyfile

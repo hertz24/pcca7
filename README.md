@@ -4,48 +4,37 @@
 
 This project proposes an implementation of 32-bit modular multiplications using several computational techniques and enables performance comparison by measuring their execution times.
 
-## Prerequisites
-
-- `doxygen` to generate the documentation
-- `gnuplot` to visualize benchmark results
-
-Installation on Ubuntu:
-
-    sudo apt install doxygen gnuplot
-
-## Documentation
-
-For the documentation of this project, run
-
-    doxygen && cd latex && make
-
-A file named `refman.pdf` will be generated.
-
 ## Building from source
-
-This project assumes that [FLINT](https://flintlib.org/) is already installed. Otherwise, you can install it following the steps on the website.
 
 ### The Makefile
 
 The Makefile automatically detects the host architecture and enables appropriate SIMD instructions for optimal performance on x86_64 (AVX2/AVX-512) or ARM-based systems (NEON).
 
-The project includes unit tests located in the `tests/` directory. To build and run all tests, run:
-
-    make check
-
-To remove all generated files (object files, the main executable, and test binaries, documentation and generated graphs), run
-
-    make clean
-
 To build the project, run
 
     make
+
+The project includes unit tests located in the `tests/` directory. To run all tests, run:
+
+    make check
+
+To remove all generated files (documentation and generated graphs), run
+
+    make clean
+
+## Documentation
+
+For the documentation of this project, run
+
+    make doc
+
+A file named `refman.pdf` will be generated.
 
 ## Usage
 
 To execute the project, run
 
-    ./pcca7
+    make run
 
 ### Command line options
 
@@ -75,12 +64,12 @@ These options are parsed by the `set_options` function and control the generatio
 
 For example, running
 
-    ./pcca7 -p 1231 -b 2 -scale 10 -pts 1000
+    make run ARGS="-p 1231 -b 2 -scale 10 -pts 1000"
 
 will generate a graph for `p = 1231` and `b = 2` with 1000 points at scale 10.
 
 Running
 
-    ./pcca7 -p 191 -p_bits 12
+    make run ARGS="-p 191 -p_bits 12"
 
 the program will only consider `191` as prime number. Therefore, the program will generate a graph for `p = 191` and a random `b` with default values for the scale and the points (1 and 100, respectively).
