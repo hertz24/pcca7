@@ -1,5 +1,7 @@
 PROJECT_NAME           = "32-bit Modular Arithmetic and SIMD Vectorization"
 
+OUTPUT_DIRECTORY = docs
+
 INPUT                  = src/ include/
 
 RECURSIVE              = YES

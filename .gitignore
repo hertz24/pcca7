@@ -4,6 +4,7 @@ obj
 pcca7
 *.csv
 /graphs
+/docs
 
 # Core latex/pdflatex auxiliary files
 *.aux

@@ -5,7 +5,7 @@ RUN useradd -m -u 1000 appuser
 WORKDIR /opt
 
 RUN apt update && \
-    apt install wget git build-essential texinfo gnuplot -y && \
+    apt install wget git build-essential texinfo gnuplot doxygen -y && \
     rm -rf /var/lib/apt/lists/*
 
 RUN wget https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz && \
