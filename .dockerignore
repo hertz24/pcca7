@@ -1,4 +1,9 @@
-obj/
-tests/obj/
-graphs/
 .git/
+.gitignore
+docs/
+Doxyfile
+*.pdf
+*.md
+report/
+.DS_Store
+graphs/
