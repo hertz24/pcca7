@@ -1,5 +1,5 @@
 CC := gcc
-CFLAGS := -Wall -Wextra -O3 -I/usr/local/include -march=native
+CFLAGS := -Wall -Wextra -O3 -march=native
 LDFLAGS := -lflint
 
 ARCH := $(shell uname -m)
